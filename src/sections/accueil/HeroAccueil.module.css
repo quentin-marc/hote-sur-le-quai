@@ -1,0 +1,21 @@
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-20);
+  margin-top: var(--space-32);
+  padding-top: var(--space-16);
+  border-top: var(--epaisseur-filet) solid var(--blanc-28);
+  font-size: var(--texte-15);
+}
+
+.proximite {
+  color: var(--blanc-80);
+}
+
+@media (min-width: 640px) {
+  .pied {
+    margin-top: var(--space-40);
+    padding-top: var(--space-24);
+  }
+}

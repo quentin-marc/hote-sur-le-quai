@@ -1,0 +1,28 @@
+.liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--space-64);
+  padding: 0;
+  list-style: none;
+  border-top: var(--epaisseur-filet) solid var(--couleur-bordure);
+}
+
+.equipement {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-20) 0;
+  border-bottom: var(--epaisseur-filet) solid var(--couleur-bordure);
+  font-size: var(--texte-17);
+}
+
+.icone {
+  flex-shrink: 0;
+  color: var(--couleur-accent);
+}
+
+@media (min-width: 640px) {
+  .liste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

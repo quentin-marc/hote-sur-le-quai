@@ -1,0 +1,16 @@
+.lien {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible-min);
+}
+
+.logo {
+  width: auto;
+  height: var(--hauteur-logo-mobile);
+}
+
+@media (min-width: 640px) {
+  .logo {
+    height: var(--hauteur-logo);
+  }
+}

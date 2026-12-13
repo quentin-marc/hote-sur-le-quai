@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sur le quai — Chambres d’hôtes à Carcassonne, face à la Cité</title>
+    <meta
+      name="description"
+      content="Deux grandes chambres d’hôtes à Carcassonne avec terrasse et vue panoramique sur la Cité, jardin et piscine, à 10 minutes à pied de la cité médiévale. De 110 à 145 €."
+    />
+    <!--
+      Précharge ce qui fait le premier écran, sans attendre le JavaScript : les deux polices et la
+      photo de l'accueil. imagesrcset doit rester identique à IMAGES.terrasseCite
+      (src/constants/images.ts), sinon la photo est téléchargée deux fois.
+    -->
+    <link rel="preload" href="/fonts/jost.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="%BASE_URL%images/terrasse-cite.avif"
+      imagesrcset="%BASE_URL%images/terrasse-cite-720.avif 720w, %BASE_URL%images/terrasse-cite.avif 1470w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

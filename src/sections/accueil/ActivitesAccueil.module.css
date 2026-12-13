@@ -1,0 +1,51 @@
+.grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+  padding: 0;
+  list-style: none;
+}
+
+.activite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.photo {
+  width: 100%;
+  height: var(--hauteur-photo-carte-mobile);
+  object-fit: cover;
+  border-radius: var(--arrondi-20);
+}
+
+.titre {
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-moyenne);
+  font-size: var(--texte-20);
+  line-height: var(--interligne-carte);
+}
+
+.action {
+  margin-top: var(--space-40);
+}
+
+@media (min-width: 640px) {
+  .grille {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .photo {
+    height: var(--hauteur-photo-vignette);
+  }
+
+  .action {
+    margin-top: var(--space-48);
+  }
+}
+
+@media (min-width: 1024px) {
+  .photo {
+    height: var(--hauteur-photo-activite);
+  }
+}

@@ -1,0 +1,129 @@
+.bloc {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+  align-items: center;
+}
+
+.photos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.grande {
+  width: 100%;
+  height: var(--hauteur-photo-grande-mobile);
+  object-fit: cover;
+  border-radius: var(--arrondi-20);
+}
+
+.vignettes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-16);
+}
+
+.vignette {
+  width: 100%;
+  height: var(--hauteur-photo-petite);
+  object-fit: cover;
+  border-radius: var(--arrondi-16);
+}
+
+.texte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.surface {
+  font-size: var(--texte-15);
+  color: var(--couleur-texte-doux);
+}
+
+.nom {
+  font-family: var(--police-titre);
+  font-weight: var(--graisse-moyenne);
+  font-size: var(--texte-34);
+  line-height: var(--interligne-titre);
+  letter-spacing: var(--approche-titre);
+  color: var(--couleur-titre);
+}
+
+.description {
+  max-width: var(--largeur-texte);
+  font-size: var(--texte-17);
+  line-height: var(--interligne-texte);
+  color: var(--couleur-texte-doux);
+}
+
+.atouts {
+  padding: 0;
+  list-style: none;
+  border-top: var(--epaisseur-filet) solid var(--couleur-bordure);
+}
+
+.atout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-14);
+  padding: var(--space-16) 0;
+  border-bottom: var(--epaisseur-filet) solid var(--couleur-bordure);
+  font-size: var(--texte-16);
+}
+
+.icone {
+  flex-shrink: 0;
+  color: var(--couleur-accent);
+}
+
+@media (min-width: 640px) {
+  .grande {
+    height: var(--hauteur-photo-grande-tablette);
+  }
+
+  .vignette {
+    height: var(--hauteur-photo-vignette);
+  }
+
+  .nom {
+    font-size: var(--texte-44);
+  }
+
+  .description {
+    font-size: var(--texte-19);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bloc {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-80);
+  }
+
+  /* Seconde chambre : texte à gauche, photos à droite (colonnes inversées). */
+  .photosADroite {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .photosADroite .photos {
+    order: 2;
+  }
+
+  .grande {
+    height: var(--hauteur-photo-grande);
+  }
+
+  .texte {
+    gap: var(--space-24);
+  }
+
+  .nom {
+    font-size: var(--texte-56);
+  }
+
+  .description {
+    font-size: var(--texte-21);
+  }
+}
